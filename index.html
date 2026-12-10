@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <title>Group Wrapped</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">G</span> group<span>wrapped</span></a>
+    <span class="privacy"><i></i> Seus dados ficam no seu dispositivo</span>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="eyebrow"><span class="spark">✦</span> SUA AMIZADE EM NÚMEROS</div>
+      <h1>O grupo de vocês<br>é <span class="gradient-text">lendário.</span></h1>
+      <p class="intro">Transforme as conversas do Instagram em uma retrospectiva cheia de momentos, rankings e estatísticas.</p>
+      <div class="upload-panel">
+        <div class="upload-icon">↥</div>
+        <div class="upload-copy">
+          <strong>Importe a conversa do grupo</strong>
+          <span>Selecione o arquivo JSON exportado do Instagram.</span>
+        </div>
+        <label class="upload-button" for="file-input">Escolher arquivo</label>
+        <input id="file-input" type="file" accept=".json,application/json">
+      </div>
+      <p class="hint">Comece com o arquivo <code>message_1.json</code> da pasta da conversa.</p>
+      <div id="error" class="error" role="alert"></div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="result-heading">
+        <div><div class="eyebrow">RETROSPECTIVA DO GRUPO</div><h2 id="group-title">O resumo de vocês</h2></div>
+        <button id="reset-button" class="ghost-button">↺ Importar outro</button>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="cards-grid" id="cards-grid"></div>
+      <p class="footer-note">Feito com carinho pelo Group Wrapped ✦ Os dados são analisados localmente.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
