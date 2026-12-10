@@ -2,6 +2,9 @@ const fileInput = document.querySelector("#file-input");
 const errorBox = document.querySelector("#error");
 const results = document.querySelector("#results");
 const home = document.querySelector("#home");
+const shareButton = document.querySelector("#share-button");
+const shareStatus = document.querySelector("#share-status");
+let currentShareText = "";
 
 fileInput.addEventListener("change", async (event) => {
   errorBox.textContent = "";
@@ -19,7 +22,34 @@ fileInput.addEventListener("change", async (event) => {
   }
 });
 
-document.querySelector("#reset-button").addEventListener("click", () => {
+shareButton.addEventListener("click", async () => {
+  if (!currentShareText) return;
+  const shareData = {
+    title: "Minha retrospectiva — Group Wrapped",
+    text: currentShareText,
+    url: window.location.href
+  };
+  try {
+    if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
+      await navigator.share(shareData);
+      shareStatus.textContent = "Retrospectiva compartilhada!";
+    } else {
+      await navigator.clipboard.writeText(currentShareText + "\\n" + window.location.href);
+      shareStatus.textContent = "Resumo e link copiados! É só colar onde quiser.";
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      try {
+        await navigator.clipboard.writeText(currentShareText + "\\n" + window.location.href);
+        shareStatus.textContent = "Resumo e link copiados! É só colar onde quiser.";
+      } catch {
+        shareStatus.textContent = "Não foi possível compartilhar neste navegador.";
+      }
+    }
+  }
+});
+
+document.querySelector("#reset-button").addEventListener("click", () {
   results.classList.add("hidden");
   home.classList.remove("hidden");
   fileInput.value = "";
@@ -79,6 +109,17 @@ function renderRecap(messages) {
   const dateValues = messages.map(m => new Date(m.timestamp < 1e12 ? m.timestamp * 1000 : m.timestamp)).sort((a,b)=>a-b);
   const period = dateValues.length ? `${dateValues[0].toLocaleDateString("pt-BR")} — ${dateValues.at(-1).toLocaleDateString("pt-BR")}` : "Período não identificado";
 
+  const topThree = sortedPeople.slice(0, 3).map((person, index) => `${index + 1}. ${person[0]} (${person[1]} mensagens)`).join("\\n");
+  currentShareText = [
+    "✨ Minha retrospectiva do grupo — Group Wrapped",
+    `${messages.length.toLocaleString("pt-BR")} mensagens • ${people.size} participantes • ${totalWords.toLocaleString("pt-BR")} palavras`,
+    `🏆 Quem mais falou: ${topPerson?.[0] || "—"}`,
+    `😂 Emoji mais usado: ${topEmoji?.[0] || "—"}`,
+    `📅 Dia mais movimentado: ${busiestDay?.[0] || "—"}`,
+    "🥇 Top participantes:",
+    topThree || "Sem ranking disponível."
+  ].join("\\n");
+  shareStatus.textContent = "";
   document.querySelector("#group-title").textContent = "O resumo de vocês";
   document.querySelector("#stats-grid").innerHTML = [
     stat("MENSAGENS ENVIADAS", messages.length.toLocaleString("pt-BR"), "A conversa não parou"),
