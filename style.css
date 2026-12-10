@@ -20,3 +20,9 @@ h1{font-family:"Space Grotesk";font-size:clamp(48px,8vw,82px);line-height:1.02;l
 .card-kicker{font-size:11px;letter-spacing:2px;font-weight:800;opacity:.8}.card-emoji{font-size:27px}.card-main{position:relative;z-index:1}.card-main strong{display:block;font-family:"Space Grotesk";font-size:30px;letter-spacing:-1px;overflow-wrap:anywhere}.card-main span{font-size:13px;opacity:.85}.footer-note{text-align:center;color:#777181;font-size:12px;margin-top:35px}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){main{padding:55px 18px}.topbar{padding:0 18px}.privacy{font-size:10px}.upload-panel{flex-wrap:wrap}.upload-copy{min-width:calc(100% - 70px)}.upload-button{width:100%;text-align:center}.stats-grid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.cards-grid{grid-template-columns:1fr}.result-heading{align-items:start;gap:14px;flex-direction:column}.result-heading h2{font-size:31px}h1{letter-spacing:-2.5px}}
+
+.result-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.share-button{border:0;background:linear-gradient(100deg,#a855f7,#ec4899);color:#fff;border-radius:10px;padding:11px 16px;font:700 13px "DM Sans",sans-serif;cursor:pointer;transition:transform .2s,filter .2s}
+.share-button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.share-status{min-height:18px;margin:8px 0 16px;color:#cdb4ff;font-size:12px;text-align:right}
+@media(max-width:650px){.result-actions{width:100%}.share-button,.ghost-button{flex:1}.share-status{text-align:left}}
