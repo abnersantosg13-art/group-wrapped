@@ -34,13 +34,13 @@ shareButton.addEventListener("click", async () => {
       await navigator.share(shareData);
       shareStatus.textContent = "Retrospectiva compartilhada!";
     } else {
-      await navigator.clipboard.writeText(currentShareText + "\\n" + window.location.href);
+      await navigator.clipboard.writeText(currentShareText + "\n" + window.location.href);
       shareStatus.textContent = "Resumo e link copiados! É só colar onde quiser.";
     }
   } catch (error) {
     if (error.name !== "AbortError") {
       try {
-        await navigator.clipboard.writeText(currentShareText + "\\n" + window.location.href);
+        await navigator.clipboard.writeText(currentShareText + "\n" + window.location.href);
         shareStatus.textContent = "Resumo e link copiados! É só colar onde quiser.";
       } catch {
         shareStatus.textContent = "Não foi possível compartilhar neste navegador.";
@@ -49,7 +49,7 @@ shareButton.addEventListener("click", async () => {
   }
 });
 
-document.querySelector("#reset-button").addEventListener("click", () {
+document.querySelector("#reset-button").addEventListener("click", () => {
   results.classList.add("hidden");
   home.classList.remove("hidden");
   fileInput.value = "";
@@ -109,7 +109,7 @@ function renderRecap(messages) {
   const dateValues = messages.map(m => new Date(m.timestamp < 1e12 ? m.timestamp * 1000 : m.timestamp)).sort((a,b)=>a-b);
   const period = dateValues.length ? `${dateValues[0].toLocaleDateString("pt-BR")} — ${dateValues.at(-1).toLocaleDateString("pt-BR")}` : "Período não identificado";
 
-  const topThree = sortedPeople.slice(0, 3).map((person, index) => `${index + 1}. ${person[0]} (${person[1]} mensagens)`).join("\\n");
+  const topThree = sortedPeople.slice(0, 3).map((person, index) => `${index + 1}. ${person[0]} (${person[1]} mensagens)`).join("\n");
   currentShareText = [
     "✨ Minha retrospectiva do grupo — Group Wrapped",
     `${messages.length.toLocaleString("pt-BR")} mensagens • ${people.size} participantes • ${totalWords.toLocaleString("pt-BR")} palavras`,
@@ -118,7 +118,7 @@ function renderRecap(messages) {
     `📅 Dia mais movimentado: ${busiestDay?.[0] || "—"}`,
     "🥇 Top participantes:",
     topThree || "Sem ranking disponível."
-  ].join("\\n");
+  ].join("\n");
   shareStatus.textContent = "";
   document.querySelector("#group-title").textContent = "O resumo de vocês";
   document.querySelector("#stats-grid").innerHTML = [
