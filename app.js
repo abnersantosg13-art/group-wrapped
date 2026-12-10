@@ -110,6 +110,48 @@ storyStage.addEventListener("touchend",event=>{
   if(Math.abs(delta)>45){ if(delta<0) nextStory(); else previousStory(); }
 },{passive:true});
 
+const shareChatButton = document.querySelector("#share-chat-button");
+shareChatButton.addEventListener("click", async () => {
+  if (!stories.length) return;
+  shareChatButton.disabled = true;
+  shareChatButton.textContent = "Preparando...";
+  shareStatus.textContent = "Abrindo as opções para enviar...";
+  try {
+    const card = storyStage.querySelector(".story-card");
+    const canvas = await html2canvas(card, { scale: 2, backgroundColor: null, logging: false });
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("Não foi possível criar o card.");
+    const file = new File([blob], "group-wrapped-card.png", { type: "image/png" });
+    const shareData = {
+      title: "Group Wrapped",
+      text: "Olha esse momento da retrospectiva do nosso grupo! ✨"
+    };
+    if (navigator.share && navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ ...shareData, files: [file] });
+      shareStatus.textContent = "Escolha uma conversa no aplicativo que abrir.";
+    } else if (navigator.share) {
+      await navigator.share(shareData);
+      shareStatus.textContent = "Escolha uma conversa para enviar o texto. Para enviar a imagem, use o botão de baixar todos os cards.";
+    } else if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(shareData.text);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file.name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      shareStatus.textContent = "Texto copiado e card baixado. Abra uma conversa e anexe a imagem.";
+    } else {
+      throw new Error("Este navegador não oferece compartilhamento direto.");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") shareStatus.textContent = "Não consegui abrir o compartilhamento. Tente pelo celular ou baixe os cards.";
+  } finally {
+    shareChatButton.disabled = false;
+    shareChatButton.textContent = "✉ Enviar para uma conversa";
+  }
+});
+
 shareButton.addEventListener("click",async()=>{
   if(!stories.length || typeof html2canvas!=="function"){shareStatus.textContent="Atualize a página e tente novamente.";return;}
   shareButton.disabled=true;
