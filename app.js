@@ -24,28 +24,51 @@ fileInput.addEventListener("change", async (event) => {
 
 shareButton.addEventListener("click", async () => {
   if (!currentShareText) return;
-  const shareData = {
-    title: "Minha retrospectiva — Group Wrapped",
-    text: currentShareText,
-    url: window.location.href
-  };
+  if (typeof html2canvas !== "function") {
+    shareStatus.textContent = "Não consegui carregar o gerador de imagem. Atualize a página e tente novamente.";
+    return;
+  }
+
+  shareButton.disabled = true;
+  shareButton.textContent = "Preparando imagem...";
+  shareStatus.textContent = "Montando todos os cards da retrospectiva…";
+
   try {
-    if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
-      await navigator.share(shareData);
-      shareStatus.textContent = "Retrospectiva compartilhada!";
+    const canvas = await html2canvas(results, {
+      backgroundColor: "#101014",
+      scale: 2,
+      useCORS: true,
+      logging: false,
+      ignoreElements: element => element.matches?.(".result-actions, #share-status")
+    });
+
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("Não foi possível criar a imagem.");
+    const imageFile = new File([blob], "group-wrapped-retrospectiva.png", { type: "image/png" });
+
+    if (navigator.share && navigator.canShare?.({ files: [imageFile] })) {
+      await navigator.share({
+        title: "Minha retrospectiva — Group Wrapped",
+        text: "Olha a retrospectiva completa do nosso grupo! ✨",
+        files: [imageFile]
+      });
+      shareStatus.textContent = "Retrospectiva completa compartilhada!";
     } else {
-      await navigator.clipboard.writeText(currentShareText + "\n" + window.location.href);
-      shareStatus.textContent = "Resumo e link copiados! É só colar onde quiser.";
+      const imageUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = imageUrl;
+      link.download = imageFile.name;
+      link.click();
+      URL.revokeObjectURL(imageUrl);
+      shareStatus.textContent = "Imagem completa salva! Agora é só anexar no Instagram ou enviar no grupo.";
     }
   } catch (error) {
     if (error.name !== "AbortError") {
-      try {
-        await navigator.clipboard.writeText(currentShareText + "\n" + window.location.href);
-        shareStatus.textContent = "Resumo e link copiados! É só colar onde quiser.";
-      } catch {
-        shareStatus.textContent = "Não foi possível compartilhar neste navegador.";
-      }
+      shareStatus.textContent = "Não consegui gerar a imagem. Atualize a página e tente novamente.";
     }
+  } finally {
+    shareButton.disabled = false;
+    shareButton.textContent = "↗ Compartilhar tudo (imagem)";
   }
 });
 
