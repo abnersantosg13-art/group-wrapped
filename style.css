@@ -63,3 +63,10 @@ h1{font-family:"Space Grotesk";font-size:clamp(48px,8vw,82px);line-height:1.02;l
 @keyframes storyEnter{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes stickerFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
 @media(max-width:600px){.story-experience{padding-top:10px}.story-card{min-height:65vh;aspect-ratio:9/14;border-radius:22px}.story-big{letter-spacing:-2px}}
+
+
+.share-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.share-chat-button{min-height:46px;padding:13px 20px;border:1px solid #ffffff38;border-radius:12px;background:#ffffff12;color:#fff;font:700 13px "DM Sans",sans-serif;cursor:pointer}
+.share-chat-button:hover{background:#ffffff22;transform:translateY(-2px)}
+.share-chat-button:disabled,.share-button:disabled{opacity:.6;cursor:wait;transform:none}
+@media(max-width:520px){.share-buttons{flex-direction:column}.share-buttons button{width:100%}}
